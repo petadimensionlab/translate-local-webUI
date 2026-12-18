@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { TranslatorApp } from "../components/TranslatorApp";
+---
+
+<Layout>
+  <div class="mx-auto flex min-h-screen max-w-6xl flex-col px-3 py-5 sm:px-6 sm:py-8">
+    <header class="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 6h8m-4-2 4 2-4 2M19 18h-8m4-2-4 2 4 2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8 11h8M12 8v6" stroke-linecap="round" opacity="0.55" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            PLaMo 3 Translate
+          </h1>
+          <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">
+            手元の llama.cpp（GGUF）で動かすローカル翻訳 — テキストも長文ファイルも省略せず翻訳
+          </p>
+        </div>
+      </div>
+      <a
+        href="https://www.preferred.jp/ja/news/pr20261105"
+        target="_blank"
+        rel="noreferrer"
+        class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-800"
+      >
+        PLaMo 3 Translate 公式情報 ↗
+      </a>
+    </header>
+
+    <main class="flex-1">
+      <TranslatorApp client:load />
+    </main>
+
+    <footer class="mt-8 border-t border-slate-200 pt-5 text-xs leading-relaxed text-slate-500">
+      <p>
+        <span class="font-semibold text-slate-700">PLaMo 3 Translate</span> のモデル重みは
+        <a
+          href="https://www.preferred.jp/ja/news/pr20261105"
+          target="_blank"
+          rel="noreferrer"
+          class="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2 hover:text-blue-900"
+        >
+          PLaMo Community License
+        </a>
+        に基づき提供されます。本アプリにはモデルを同梱していません。利用条件（非商用は登録不要、一定の商用利用は登録制など）は公式のライセンス案内を確認してください。
+      </p>
+      <p class="mt-1.5">
+        本アプリのコードは MIT ライセンスです。推論は llama.cpp の <code class="rounded bg-slate-100 px-1">llama-server</code> と GGUF を使い、
+        モデルは <code class="rounded bg-slate-100 px-1">models/</code> にダウンロードして利用します。
+      </p>
+      <p class="mt-1.5 text-slate-400">
+        入力したテキスト・ファイルは、この画面から接続しているバックエンドへ送信されます。公開 URL から利用する場合は、
+        接続先が自分または組織の管理するバックエンドであることを確認してください。
+      </p>
+    </footer>
+  </div>
+</Layout>

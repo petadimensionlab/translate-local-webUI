@@ -1,0 +1,7 @@
+# Cloudflare Pages project configuration for the static Astro UI.
+# Change `name` to the Pages project name you want to use.
+# Build command: npm run build
+# Output directory: dist
+name = "plamo-translate-web"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"

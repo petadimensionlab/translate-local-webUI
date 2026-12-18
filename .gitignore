@@ -1,0 +1,22 @@
+# Python
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+web/dist/
+web/.astro/
+
+# Models and runtime logs (model weights are NOT part of this repository)
+models/
+*.gguf
+
+# Local environment / editor
+.env
+.DS_Store
+.idea/
+.vscode/
